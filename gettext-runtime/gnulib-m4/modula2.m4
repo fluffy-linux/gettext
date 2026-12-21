@@ -1,0 +1,1 @@
+../../gnulib-local/m4/modula2.m4
