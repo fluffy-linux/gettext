@@ -4101,8 +4101,8 @@ GNU/Linux distributions.
 
 OmegaT
 (Wikipedia: @url{https://en.wikipedia.org/wiki/OmegaT},
-home page: @url{https://omegat.org/},
-code: @url{https://github.com/omegat-org/omegat})
+home page: @url{https://sourceforge.net/projects/omegat/},
+code: @url{https://sourceforge.net/p/omegat/code/ci/master/tree/})
 is a translation editor
 that focuses on speeding up the translator's work through advanced features
 like translation memory, spell-checking, glossaries, dictionaries.
@@ -4110,7 +4110,7 @@ It supports not only PO files, but also
 direct translation of various file formats
 (such as plain text, web pages, OpenDocument files, DocBook XML, etc.)
 without using intermediate files.
-It is present in @url{https://repology.org/omegat/poedit/versions, many}
+It is present in @url{https://repology.org/project/omegat/versions, many}
 GNU/Linux distributions.
 
 @node Virtaal
@@ -9967,8 +9967,8 @@ Lokalize (@url{https://apps.kde.org/lokalize/}) with the menu actions
 @item
 OmegaT
 (Wikipedia: @url{https://en.wikipedia.org/wiki/OmegaT},
-home page: @url{https://omegat.org/},
-code: @url{https://github.com/omegat-org/omegat}).
+home page: @url{https://sourceforge.net/projects/omegat/},
+code: @url{https://sourceforge.net/p/omegat/code/ci/master/tree/}).
 @end itemize
 @noindent
 With these tools, a translator can translate LibreOffice document
