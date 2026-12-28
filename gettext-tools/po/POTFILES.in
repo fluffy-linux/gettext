@@ -1,9 +1,9 @@
 # List of files which contain translatable strings.
-# Copyright (C) 1995-2025 Free Software Foundation, Inc.
+# Copyright (C) 1995-2026 Free Software Foundation, Inc.
 # This file is free software, distributed under GNU GPL v3+.
 
 # For updating this file, look at the result of:
-#   $ LC_ALL=C grep -l '[^A-Za-z_]_(' {src,libgettextpo}/*.[chly]
+#   $ LC_ALL=C grep -l '\([^A-Za-z_]_\|ngettext *\)(' {src,libgettextpo}/*.[chly]
 
 # Package source files
 src/cldr-plurals.c
@@ -72,6 +72,7 @@ src/msgunfmt.c
 src/msguniq.c
 src/open-catalog.c
 src/po-charset.c
+src/read-catalog-abstract.c
 src/read-catalog.c
 src/read-csharp.c
 src/read-desktop.c
