@@ -53,6 +53,22 @@ test $? = 0 || { cat mi-test3.err 1>&2; Exit 1; }
 
 grep "Project-Id-Version: gt-msginit " mi-test3.tmp 2>&1 >/dev/null || Exit 1
 
+# The name is a parent directory's, from a directory without a version.
+(mkdir po && cd po \
+ && GETTEXTLIBEXECDIR_SRCDIR="$wabs_top_srcdir"/src \
+    ${MSGINIT} -i ../mi-test3.pot -l ga_IE --no-translator -o ../mi-test3.sub 2>/dev/null) || Exit 1
+grep "Project-Id-Version: gt-msginit " mi-test3.sub 2>&1 >/dev/null || Exit 1
+
+# The team's address, which msginit asks for a translator: here from the
+# list that is installed, not from the Internet.
+cat <<\EOF > urlget
+#! /sw/bash/bin/bash
+cat "$2"
+EOF
+chmod +x urlget
+"${BASH-sh}" "$wabs_top_srcdir"/projects/team-address "$wabs_top_srcdir"/projects . ga ga 2>/dev/null > mi-test3.team
+grep '<.*@.*>' mi-test3.team >/dev/null || { cat mi-test3.team 1>&2; Exit 1; }
+
 # The charset stored in the header entry is the locale encoding of the gl_IE
 # locale, which is system dependent, or ASCII if the locale does not exist.
 #

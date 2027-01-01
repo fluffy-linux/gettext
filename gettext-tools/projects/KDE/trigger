@@ -1,4 +1,4 @@
-#!/bin/sh
+#!/sw/bash/bin/bash
 #
 # Copyright (C) 2001-2026 Free Software Foundation, Inc.
 #
@@ -48,9 +48,9 @@ while true; do
       exit 1
   esac
   # Go to parent directory
-  last=`/bin/pwd`
+  last=`pwd -P`
   cd ..
-  curr=`/bin/pwd`
+  curr=`pwd -P`
   if test "$last" = "$curr"; then
     # Oops, didn't find the top level directory.
     exit 1

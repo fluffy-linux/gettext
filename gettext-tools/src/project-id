@@ -1,4 +1,4 @@
-#!/bin/sh
+#!/sw/bash/bin/bash
 # Prints a package's identification PACKAGE VERSION or PACKAGE.
 #
 # Copyright (C) 2001-2026 Free Software Foundation, Inc.
@@ -73,9 +73,9 @@ while true; do
       ;;
   esac
   # Go to parent directory
-  last=`/bin/pwd`
+  last=`pwd -P`
   cd ..
-  curr=`/bin/pwd`
+  curr=`pwd -P`
   if test "$last" = "$curr"; then
     # Oops, didn't find the package name.
     if test -n "$want_version"; then

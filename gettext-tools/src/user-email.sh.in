@@ -1,4 +1,4 @@
-#!/bin/sh
+#!/sw/bash/bin/bash
 # Prints the user's email address, with confirmation from the user.
 #
 # Copyright (C) 2001-2026 Free Software Foundation, Inc.
