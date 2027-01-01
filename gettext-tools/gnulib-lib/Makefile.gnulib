@@ -314,7 +314,6 @@ libgettextlib_la_LDFLAGS = $(AM_LDFLAGS)
 libgettextlib_la_LDFLAGS += -no-undefined
 libgettextlib_la_LDFLAGS += $(CLOCK_TIME_LIB)
 libgettextlib_la_LDFLAGS += $(FABS_LIBM)
-libgettextlib_la_LDFLAGS += $(FILE_HAS_ACL_LIB)
 libgettextlib_la_LDFLAGS += $(GETADDRINFO_LIB)
 libgettextlib_la_LDFLAGS += $(GETLOCALENAME_L_LIB)
 libgettextlib_la_LDFLAGS += $(GETRANDOM_LIB)
@@ -328,7 +327,6 @@ libgettextlib_la_LDFLAGS += $(ISNANL_LIBM)
 libgettextlib_la_LDFLAGS += $(LIBPTHREAD)
 libgettextlib_la_LDFLAGS += $(LIBSOCKET)
 libgettextlib_la_LDFLAGS += $(LIBTHREAD)
-libgettextlib_la_LDFLAGS += $(LIB_ACL)
 libgettextlib_la_LDFLAGS += $(LOG10_LIBM)
 libgettextlib_la_LDFLAGS += $(LTLIBC32CONV)
 libgettextlib_la_LDFLAGS += $(LTLIBICONV)
@@ -338,7 +336,6 @@ libgettextlib_la_LDFLAGS += $(MBRTOWC_LIB)
 libgettextlib_la_LDFLAGS += $(POSIX_SPAWN_LIB)
 libgettextlib_la_LDFLAGS += $(POW_LIBM)
 libgettextlib_la_LDFLAGS += $(PTHREAD_ONCE_LIB)
-libgettextlib_la_LDFLAGS += $(QCOPY_ACL_LIB)
 libgettextlib_la_LDFLAGS += $(SERVENT_LIB)
 libgettextlib_la_LDFLAGS += $(SETLOCALE_LIB)
 libgettextlib_la_LDFLAGS += $(SETLOCALE_NULL_LIB)
@@ -1774,9 +1771,8 @@ endif
 # was given.
 # Need @LTLIBINTL@ because many source files use gettext().
 # Need @LTLIBICONV@ because linebreak.c and striconv.c use iconv().
-# Need @LIB_ACL@ @QCOPY_ACL_LIB@ because copy-file.c uses acl.h and qcopy_acl.
 # As of 2010-10-04, these are all added by gnulib-tool automatically.
-#libgettextlib_la_LDFLAGS += $(LTLIBUNISTRING) @LTLIBINTL@ @LTLIBICONV@ @LIB_ACL@ @QCOPY_ACL_LIB@
+#libgettextlib_la_LDFLAGS += $(LTLIBUNISTRING) @LTLIBINTL@ @LTLIBICONV@
 
 libgettextlib_la_LDFLAGS += -release @VERSION@
 

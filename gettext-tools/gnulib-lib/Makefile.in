@@ -6123,18 +6123,17 @@ EXTRA_libgettextlib_la_SOURCES = calloc.c calloc.c classpath.c \
 # was given.
 # Need @LTLIBINTL@ because many source files use gettext().
 # Need @LTLIBICONV@ because linebreak.c and striconv.c use iconv().
-# Need @LIB_ACL@ @QCOPY_ACL_LIB@ because copy-file.c uses acl.h and qcopy_acl.
 # As of 2010-10-04, these are all added by gnulib-tool automatically.
-#libgettextlib_la_LDFLAGS += $(LTLIBUNISTRING) @LTLIBINTL@ @LTLIBICONV@ @LIB_ACL@ @QCOPY_ACL_LIB@
+#libgettextlib_la_LDFLAGS += $(LTLIBUNISTRING) @LTLIBINTL@ @LTLIBICONV@
 libgettextlib_la_LDFLAGS = $(AM_LDFLAGS) -no-undefined \
-	$(CLOCK_TIME_LIB) $(FABS_LIBM) $(FILE_HAS_ACL_LIB) \
+	$(CLOCK_TIME_LIB) $(FABS_LIBM) \
 	$(GETADDRINFO_LIB) $(GETLOCALENAME_L_LIB) $(GETRANDOM_LIB) \
 	$(HARD_LOCALE_LIB) $(HOSTENT_LIB) $(INET_NTOP_LIB) \
 	$(INET_PTON_LIB) $(ISNAND_LIBM) $(ISNANF_LIBM) $(ISNANL_LIBM) \
-	$(LIBPTHREAD) $(LIBSOCKET) $(LIBTHREAD) $(LIB_ACL) \
+	$(LIBPTHREAD) $(LIBSOCKET) $(LIBTHREAD) \
 	$(LOG10_LIBM) $(LTLIBC32CONV) $(LTLIBICONV) $(LTLIBINTL) \
 	$(LTLIBUNISTRING) $(MBRTOWC_LIB) $(POSIX_SPAWN_LIB) \
-	$(POW_LIBM) $(PTHREAD_ONCE_LIB) $(QCOPY_ACL_LIB) \
+	$(POW_LIBM) $(PTHREAD_ONCE_LIB) \
 	$(SERVENT_LIB) $(SETLOCALE_LIB) $(SETLOCALE_NULL_LIB) \
 	@INTL_MACOSX_LIBS@ -release @VERSION@ $(am__append_44) \
 	$(LTLIBXML) $(LTLIBICONV) $(LTLIBICONV) $(am__append_212) \
