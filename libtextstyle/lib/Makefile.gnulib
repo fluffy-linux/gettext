@@ -3801,7 +3801,6 @@ EXTRA_libtextstyle_la_SOURCES += term-styled-ostream.oo.c
 
 ## begin gnulib module terminfo
 
-libtextstyle_la_LDFLAGS += $(LTLIBTERMINFO)
 
 EXTRA_DIST += tparm.c tputs.c
 

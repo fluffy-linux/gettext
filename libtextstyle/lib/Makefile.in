@@ -3403,7 +3403,7 @@ libtextstyle_la_LDFLAGS = $(AM_LDFLAGS) -no-undefined $(FABS_LIBM) \
 	$(LIBTHREAD) $(LOG10_LIBM) $(LTLIBC32CONV) $(LTLIBICONV) \
 	$(LTLIBINTL) $(LTLIBUNISTRING) $(MBRTOWC_LIB) $(POW_LIBM) \
 	$(PTHREAD_ONCE_LIB) $(SETLOCALE_NULL_LIB) $(LTLIBCROCO) \
-	$(LTLIBGLIB) $(LTLIBXML) $(LTLIBTERMINFO) -no-undefined \
+	$(LTLIBGLIB) $(LTLIBXML) -no-undefined \
 	-export-symbols libtextstyle.sym -version-info \
 	$(LTV_CURRENT):$(LTV_REVISION):$(LTV_AGE) -rpath $(libdir)
 

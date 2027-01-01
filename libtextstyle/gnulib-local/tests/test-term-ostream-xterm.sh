@@ -37,6 +37,20 @@ LC_ALL=C tr -d '\r' < out1 > out
 || ${DIFF} ${srcdir}/test-term-ostream-xterm-msys2.out          out > /dev/null
 result=$?
 
+# With an ncurses that can't be opened there are no escape sequences.
+# (Where libtextstyle links its terminfo functions, this changes nothing.)
+if grep libncursesw.so.6 ../lib/.libs/libtextstyle.so > /dev/null 2>&1; then
+  tmpfiles="$tmpfiles noncurses"
+  mkdir noncurses
+  : > noncurses/libncursesw.so.6
+  # (The program itself: ./test-term-ostream is a script, whose shell may need
+  # ncurses.)
+  LD_LIBRARY_PATH=`pwd`/noncurses:`pwd`/../lib/.libs TERM=xterm \
+    .libs/test-term-ostream > out || result=1
+  grep 'Words' out > /dev/null || result=1
+  if LC_ALL=C grep "`printf '\\033'`" out > /dev/null; then result=1; fi
+fi
+
 rm -fr $tmpfiles
 
 exit $result

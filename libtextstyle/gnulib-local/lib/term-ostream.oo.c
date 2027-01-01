@@ -67,6 +67,67 @@ static char tparambuf[100];
   tparam (str, tparambuf, sizeof (tparambuf), arg1)
 #endif
 
+#if HAVE_TERMINFO
+
+/* ncurses, for its terminfo functions, is opened with the first terminal
+   stream: who writes no colors doesn't need it.  */
+
+# include <dlfcn.h>
+
+# define TERMINFO_LIBRARY "libncursesw.so.6"
+
+/* List it in an ELF note, so that what packages this library can tell
+   without running it; see
+   <https://uapi-group.org/specifications/specs/elf_dlopen_metadata/>.  */
+# ifdef __ELF__
+#  define DLOPEN_NOTE \
+    "[{\"feature\":\"terminfo\",\"description\":\"Colors on terminals\"," \
+    "\"priority\":\"recommended\",\"soname\":[\"" TERMINFO_LIBRARY "\"]}]"
+static struct
+{
+  uint32_t namesz, descsz, type;
+  char name[4];
+  char desc[(sizeof DLOPEN_NOTE + 3) / 4 * 4];
+} const dlopen_note
+  __attribute__ ((used, section (".note.dlopen"), aligned (4)))
+  = { 4, sizeof DLOPEN_NOTE, 0x407c0c0a, "FDO", DLOPEN_NOTE };
+# endif
+
+static struct
+{
+  __typeof__ (setupterm) *setupterm;
+  __typeof__ (tigetnum) *tigetnum;
+  __typeof__ (tigetstr) *tigetstr;
+  __typeof__ (tparm) *tparm;
+  __typeof__ (tputs) *tputs;
+} terminfo;
+
+/* Returns whether the terminfo functions are available.  */
+static bool
+terminfo_open (void)
+{
+  if (terminfo.tputs == NULL)
+    {
+      void *library = dlopen (TERMINFO_LIBRARY, RTLD_NOW);
+      if (library == NULL)
+        return false;
+      terminfo.setupterm = dlsym (library, "setupterm");
+      terminfo.tigetnum = dlsym (library, "tigetnum");
+      terminfo.tigetstr = dlsym (library, "tigetstr");
+      terminfo.tparm = dlsym (library, "tparm");
+      terminfo.tputs = dlsym (library, "tputs");
+    }
+  return true;
+}
+
+# define setupterm terminfo.setupterm
+# define tigetnum terminfo.tigetnum
+# define tigetstr terminfo.tigetstr
+# define tparm terminfo.tparm
+# define tputs terminfo.tputs
+
+#endif
+
 
 /* =========================== Color primitives =========================== */
 
@@ -2499,6 +2560,26 @@ term_ostream_create (int fd, const char *filename, ttyctl_t tty_control)
       stream->supports_weight = false;
       stream->supports_posture = false;
       stream->supports_underline = true;
+      stream->supports_hyperlink = false;
+      stream->restore_colors = NULL;
+      stream->restore_weight = NULL;
+      stream->restore_posture = NULL;
+      stream->restore_underline = NULL;
+      stream->restore_hyperlink = NULL;
+    }
+  else
+  #endif
+  #if HAVE_TERMINFO
+  if (!terminfo_open ())
+    {
+      /* Without ncurses every terminal is one that has neither colors nor
+         any other attribute.  */
+      stream->supports_foreground = false;
+      stream->supports_background = false;
+      stream->colormodel = cm_monochrome;
+      stream->supports_weight = false;
+      stream->supports_posture = false;
+      stream->supports_underline = false;
       stream->supports_hyperlink = false;
       stream->restore_colors = NULL;
       stream->restore_weight = NULL;
